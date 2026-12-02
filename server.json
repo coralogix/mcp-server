@@ -35,6 +35,12 @@
           "choices": ["true"]
         },
         {
+          "name": "mcp-toolsets",
+          "description": "Comma-separated list of toolsets to load, for example 'alerts,metrics,spans'. Omit to load every tool. The 'core' toolset is always on. Known toolsets: ai-center, alerts, billing, dashboards, data-usage, infrastructure, integrations, logs, metrics, notifications, olly, profiling, rbac, rum, service-catalog, slo, spans, views.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
           "name": "mcp-version",
           "description": "Pins the tool surface. Defaults to v2. Use v1 only for legacy integrations.",
           "isRequired": false,

@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `mcp-toolsets` header in `server.json`, `docs/headers-and-versioning.md`, `llms.txt` and the README, with the list of known toolsets.
+- Anchor Terminal listing badge in the README.
+
+### Changed
+
+- `SECURITY.md` now covers Team API keys, names every `manage_*` tool as destructive (23 tools, not five), and links the permissions reference.
+- README capability table lists all 21 domains that `resources/tools.json` uses.
+
 ## [2.0.0] - 2026-11-29
 
 ### Added

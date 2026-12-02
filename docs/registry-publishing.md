@@ -14,7 +14,7 @@
 
 There is no `packages` array. The server is hosted only — there is no npm, PyPI, or container artifact for a user to run, so `remotes` is the whole story.
 
-The `region` URL variable enumerates all eight public regions as `choices`, so a registry client can present a picker instead of asking the user to hand-assemble a hostname. The three optional `headers` are declared with `isSecret` set correctly, so a client knows to mask the API key and not the other two.
+The `region` URL variable enumerates all eight public regions as `choices`, so a registry client can present a picker instead of asking the user to hand-assemble a hostname. The four optional `headers` are declared with `isSecret` set correctly, so a client knows to mask the API key and not the other three.
 
 ## Namespace verification
 

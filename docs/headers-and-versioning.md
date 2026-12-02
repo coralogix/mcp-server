@@ -1,11 +1,12 @@
 # Headers and versioning
 
-Three request headers shape what the server exposes. All are optional; the defaults are what most users want.
+Four request headers shape what the server exposes. All are optional; the defaults are what most users want.
 
 | Header | Values | Default | Effect |
 |---|---|---|---|
 | `Authorization` | `Bearer <api-key>` | *(none — OAuth)* | Authenticates with a personal API key instead of OAuth. See [Authentication](authentication.md). |
 | `mcp-version` | `v1`, `v2` | `v2` | Selects the tool surface. |
+| `mcp-toolsets` | comma-separated toolset names | *(unset — every tool)* | Loads only the listed toolsets, plus `core`. |
 | `x-allow-costly-use` | `true` | *(unset)* | Exposes the Olly agent tools and skill. |
 
 Headers apply per request, so the tool list a client sees is a function of the headers it sends. Changing a header changes `tools/list` on the next call — no reconnection needed.
@@ -32,6 +33,25 @@ The server serves two tool surfaces from one endpoint.
 Do not pin `v1` for new work. It exists so existing integrations do not break, and it will be removed. An unrecognized value falls back to `v2`.
 
 The two surfaces are disjoint: a `v2` request does not see v1 tools and vice versa. Full listings for both are in the [tool catalog](tools.md).
+
+## `mcp-toolsets` — load only what you need
+
+The server groups its tools into toolsets, one per Coralogix product area. By default a client gets every tool and skill. To keep the model's context small, send `mcp-toolsets` with a comma-separated list of the areas the agent works on:
+
+```json
+{
+  "mcpServers": {
+    "coralogix": {
+      "url": "https://api.eu2.coralogix.com/mgmt/api/v1/mcp",
+      "headers": { "mcp-toolsets": "alerts,metrics,spans" }
+    }
+  }
+}
+```
+
+The `core` toolset (DataPrime queries, dataset and field discovery, docs search, current time) is always on. Known toolsets: `ai-center`, `alerts`, `billing`, `dashboards`, `data-usage`, `infrastructure`, `integrations`, `logs`, `metrics`, `notifications`, `olly`, `profiling`, `rbac`, `rum`, `service-catalog`, `slo`, `spans`, `views`. Names the server does not recognize are ignored. The `olly` toolset still needs `x-allow-costly-use: true` to show the Olly tools.
+
+Which toolset each tool belongs to is listed per tool in the [product docs tool catalog](https://coralogix.com/docs/user-guides/mcp-server/tools/catalog/).
 
 ## `x-allow-costly-use` — Olly agent tools
 

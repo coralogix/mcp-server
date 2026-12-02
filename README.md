@@ -1,5 +1,7 @@
 # Coralogix MCP Server
 
+[![Coralogix MCP Server on Anchor Terminal](https://www.anchorterminal.com/badges/coralogix-mcp.svg)](https://www.anchorterminal.com/tools/coralogix-mcp)
+
 Query and investigate your Coralogix observability data — logs, spans, metrics, RUM, alerts, cases, dashboards and service catalog — from any [Model Context Protocol](https://modelcontextprotocol.io) client.
 
 The server is **fully hosted and remote**. There is nothing to install, build, or run.
@@ -67,13 +69,17 @@ More in [`examples/prompts/`](examples/prompts/).
 | **RUM** | Real user monitoring — Web Vitals, frontend errors, sessions |
 | **Dashboards** | List, search, create, replace and delete dashboards and folders |
 | **Saved Views** | Manage saved log views and view folders |
-| **Data Usage** | Billable ingestion volumes, quota attribution, usage trends |
+| **Data Usage** | Billable ingestion volumes, TCO policies, quota allocation rules |
+| **SLO** | Manage service level objectives |
+| **Notifications** | Manage notification routers and presets |
+| **Ingestion & Enrichment** | Manage parsing rules, data enrichments and integrations |
+| **Continuous Profiling** | Query CPU and memory profiles |
+| **Account & Access** | Manage custom roles |
 | **AI Center** | Observe and evaluate GenAI applications, guardrails, model pricing |
 | **Field Discovery** | Semantic search across log and span fields |
-| **Schemas** | Dataset schemas and available fields |
 | **DataPrime Language** | Command and function reference, construct guidance |
 | **Documentation** | Search and fetch Coralogix docs |
-| **Utilities** | Current UTC time, for grounding relative time ranges |
+| **Utilities** | Current UTC time and dataset schemas, for grounding queries |
 | **Olly Agent** | Coralogix's natural-language observability agent (opt-in) |
 
 Tools declare MCP annotations (`readOnlyHint`, `destructiveHint`, `openWorldHint`) so clients know what needs approval. Most are read-only; the `manage_*` tools that mutate state are flagged destructive.
@@ -93,7 +99,7 @@ Tools declare MCP annotations (`readOnlyHint`, `destructiveHint`, `openWorldHint
 | [Authentication](docs/authentication.md) | OAuth 2.1 and API key, permissions, tenancy |
 | [Tool catalog](docs/tools.md) | All 71 current tools, and the 12 deprecated ones, with annotations |
 | [Skills](docs/skills.md) | The 20 progressive-disclosure skills |
-| [Headers and versioning](docs/headers-and-versioning.md) | `mcp-version`, `x-allow-costly-use` |
+| [Headers and versioning](docs/headers-and-versioning.md) | `mcp-version`, `mcp-toolsets`, `x-allow-costly-use` |
 | [Troubleshooting](docs/troubleshooting.md) | Common failures and what they mean |
 | [Registry publishing](docs/registry-publishing.md) | How `server.json` is published and verified |
 
