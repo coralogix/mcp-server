@@ -1,6 +1,6 @@
 # Coralogix MCP Server
 
-[![Coralogix MCP Server on Anchor Terminal](https://www.anchorterminal.com/badges/coralogix-mcp.svg)](https://www.anchorterminal.com/tools/coralogix-mcp)
+[![Coralogix MCP Server on Anchor Terminal](https://www.anchorterminal.com/badges/coralogix-mcp.svg)](https://www.anchorterminal.com/tools/coralogix-mcp) [![Coralogix MCP Server quality and maintenance score on Glama](https://glama.ai/mcp/servers/coralogix/mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/coralogix/mcp-server)
 
 Query and investigate your Coralogix observability data — logs, spans, metrics, RUM, alerts, cases, dashboards and service catalog — from any [Model Context Protocol](https://modelcontextprotocol.io) client.
 
