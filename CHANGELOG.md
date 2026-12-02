@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `mcp-toolsets` header in `server.json`, `docs/headers-and-versioning.md`, `llms.txt` and the README, with the list of known toolsets.
-- Anchor Terminal and Glama listing badges in the README.
+- Anchor Terminal listing badge in the README.
 
 ### Changed
 
